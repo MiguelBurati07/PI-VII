@@ -1,8 +1,8 @@
 -- --------------------------------------------------------
 -- Servidor:                     127.0.0.1
--- Versão do servidor:           8.0.37 - MySQL Community Server - GPL
+-- Versão do servidor:           8.0.44 - MySQL Community Server - GPL
 -- OS do Servidor:               Win64
--- HeidiSQL Versão:              12.7.0.6850
+-- HeidiSQL Versão:              12.14.0.7165
 -- --------------------------------------------------------
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
@@ -23,22 +23,10 @@ USE `db_academia`;
 CREATE TABLE IF NOT EXISTS `biblioteca_exercicios` (
   `id` int NOT NULL AUTO_INCREMENT,
   `nome` varchar(100) NOT NULL,
-  `grupo_muscular` varchar(50) DEFAULT NULL,
+  `grupo_muscular` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `xp_base` int NOT NULL DEFAULT '10',
   PRIMARY KEY (`id`),
   UNIQUE KEY `nome` (`nome`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
--- Exportação de dados foi desmarcado.
-
--- Copiando estrutura para tabela db_academia.treinos
-CREATE TABLE IF NOT EXISTS `treinos` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `usuario_id` int NOT NULL,
-  `nome` varchar(50) NOT NULL,
-  `status` enum('ATIVO','PAUSADO','CONCLUIDO') DEFAULT 'ATIVO',
-  PRIMARY KEY (`id`),
-  KEY `fk_user_treino` (`usuario_id`),
-  CONSTRAINT `fk_user_treino` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- Exportação de dados foi desmarcado.
@@ -51,13 +39,28 @@ CREATE TABLE IF NOT EXISTS `treino_itens` (
   `series` int NOT NULL,
   `repeticoes` int NOT NULL,
   `peso_atual` decimal(5,2) DEFAULT '0.00',
-  `concluido` tinyint(1) DEFAULT '0',
+  `concluido` tinyint(1) NOT NULL DEFAULT '0',
   `observacoes` varchar(255) DEFAULT NULL,
+  `xp_ganho` int NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_treino` (`treino_id`),
   KEY `fk_exercicio` (`exercicio_id`),
   CONSTRAINT `fk_exercicio` FOREIGN KEY (`exercicio_id`) REFERENCES `biblioteca_exercicios` (`id`) ON DELETE RESTRICT,
   CONSTRAINT `fk_treino` FOREIGN KEY (`treino_id`) REFERENCES `treinos` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Exportação de dados foi desmarcado.
+
+-- Copiando estrutura para tabela db_academia.treinos
+CREATE TABLE IF NOT EXISTS `treinos` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `usuario_id` int NOT NULL,
+  `nome` varchar(50) NOT NULL,
+  `status` enum('ATIVO','PAUSADO','CONCLUIDO') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'ATIVO',
+  `xp_bonus` int NOT NULL DEFAULT '50',
+  PRIMARY KEY (`id`),
+  KEY `fk_user_treino` (`usuario_id`),
+  CONSTRAINT `fk_user_treino` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- Exportação de dados foi desmarcado.

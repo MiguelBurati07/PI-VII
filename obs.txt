@@ -1,0 +1,5 @@
+# Soma dos Exercícios: (Séries * Repetições * xp_base) de cada item em treino_itens onde concluido = 1 | por fim somar o xp_bonus 
+
+# npm install mysql2
+
+#env dentro de proj
